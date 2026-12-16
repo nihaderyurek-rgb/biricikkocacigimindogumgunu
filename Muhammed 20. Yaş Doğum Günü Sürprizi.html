@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>İyi ki Doğdun Muhammed ❤️ (20)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Romantic Serif, Handwriting & Clean Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Özel Yazı Tipleri */
+        .font-handwriting { font-family: 'Caveat', cursive; }
+        .font-serif-romantic { font-family: 'Cormorant Garamond', serif; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        /* Arka Plan ve Yumuşak Geçişler */
+        body {
+            background: radial-gradient(circle at top left, #ffe4e8 0%, #fdf2f0 45%, #f7d9df 100%);
+            min-height: 100dvh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Kart Geçiş Animasyonları */
+        .step-card {
+            display: none;
+            animation: cardFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .step-card.active {
+            display: block;
+        }
+
+        @keyframes cardFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Zarf Animasyonları */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 20;
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .envelope-letter {
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+        }
+        .envelope-open .envelope-letter {
+            transform: translateY(-48px);
+        }
+
+        /* Mühür Nabız Efekti */
+        @keyframes sealPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 8px 20px rgba(183, 75, 92, 0.35); }
+            50% { transform: translate(-50%, -50%) scale(1.07); box-shadow: 0 12px 26px rgba(183, 75, 92, 0.5); }
+        }
+        .wax-seal {
+            animation: sealPulse 2.2s infinite ease-in-out;
+        }
+
+        /* Vinil Plak Dönüşü ve Pikap Kolu */
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-spinning {
+            animation: spinVinyl 6s linear infinite;
+        }
+        .vinyl-paused {
+            animation: spinVinyl 6s linear infinite;
+            animation-play-state: paused;
+        }
+        .tonearm {
+            transform-origin: 82% 18%;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: rotate(-28deg);
+        }
+        .tonearm-playing {
+            transform: rotate(-4deg);
+        }
+
+        /* Uçuşan Kalpler ve Konfeti */
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            animation: floatUp linear forwards;
+        }
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.6) rotate(0deg);
+            }
+            15% {
+                opacity: 0.9;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-105vh) scale(1.25) rotate(25deg);
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 sm:p-6 text-stone-800 select-none">
+
+    <!-- Arka Plan Yumuşak Dekoratif Işıklar -->
+    <div class="fixed top-[-10%] left-[-10%] w-72 h-72 bg-rose-300/30 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-80 h-80 bg-amber-200/30 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Ana Telefon Kartı Konteyneri -->
+    <main class="w-full max-w-[420px] relative z-10 my-auto">
+
+        <!-- Üst İlerleme Noktaları & Geri Tuşu -->
+        <header id="top-nav" class="flex items-center justify-between mb-3 px-1 opacity-0 pointer-events-none transition-opacity duration-300">
+            <button onclick="prevStep()" class="w-9 h-9 rounded-full bg-white/80 backdrop-blur border border-rose-200/80 text-rose-700 flex items-center justify-center shadow-sm active:scale-95 transition" aria-label="Geri">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+
+            <!-- Adım Noktaları -->
+            <div class="flex items-center gap-2 bg-white/75 backdrop-blur px-3.5 py-1.5 rounded-full border border-rose-200/60 shadow-sm">
+                <span class="step-dot w-2 h-2 rounded-full bg-rose-300 transition-all duration-300" data-dot="1"></span>
+                <span class="step-dot w-2 h-2 rounded-full bg-rose-300 transition-all duration-300" data-dot="2"></span>
+                <span class="step-dot w-2 h-2 rounded-full bg-rose-300 transition-all duration-300" data-dot="3"></span>
+                <span class="step-dot w-2 h-2 rounded-full bg-rose-300 transition-all duration-300" data-dot="4"></span>
+                <span class="step-dot w-2 h-2 rounded-full bg-rose-300 transition-all duration-300" data-dot="5"></span>
+            </div>
+
+            <button onclick="spawnHearts(8)" class="w-9 h-9 rounded-full bg-white/80 backdrop-blur border border-rose-200/80 text-rose-500 flex items-center justify-center shadow-sm active:scale-95 transition" aria-label="Kalp Gönder">
+                ❤️
+            </button>
+        </header>
+
+        <!-- =========================================================
+             ADIM 1: MEKTUP ZARFI EKRANI
+        ========================================================== -->
+        <section id="step-1" class="step-card active">
+            <div class="bg-[#fffaf8]/95 backdrop-blur-md rounded-[32px] p-6 sm:p-7 shadow-[0_20px_50px_rgba(159,68,85,0.16)] border border-rose-200/70 text-center">
+                
+                <span class="inline-block px-3.5 py-1 rounded-full bg-rose-100/90 text-rose-700 text-[11px] font-bold tracking-widest uppercase mb-2">
+                    ÖZEL DOĞUM GÜNÜ MEKTUBU
+                </span>
+
+                <h1 class="font-serif-romantic italic font-bold text-3xl sm:text-4xl text-stone-800 mb-1">
+                    Sevgilim Muhammed'e
+                </h1>
+                <p class="text-xs text-stone-500 mb-6">
+                    Sana özel hazırlanmış küçük bir sürpriz var ✨
+                </p>
+
+                <!-- İnteraktif Zarf -->
+                <div id="envelope-box" onclick="openEnvelope()" class="envelope-wrapper relative w-full max-w-[300px] h-48 mx-auto mb-6 cursor-pointer select-none">
+                    <!-- Zarf Arka Gövde -->
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#d98290] to-[#c46877] rounded-2xl shadow-lg border border-rose-300/50"></div>
+
+                    <!-- İçinden Çıkan Küçük Kart -->
+                    <div class="envelope-letter absolute inset-x-4 top-3 bottom-3 bg-[#fffdf9] rounded-xl shadow-md p-3 flex flex-col items-center justify-center border border-rose-100 z-10">
+                        <p class="font-handwriting text-2xl text-rose-700 font-bold">20. Yaşın Kutlu Olsun! 🎂</p>
+                        <p class="text-[11px] text-stone-500 mt-0.5">Seni çok seviyorum...</p>
+                    </div>
+
+                    <!-- Zarf Üst Kapağı (Üçgen) -->
+                    <div class="envelope-flap absolute inset-x-0 top-0 h-28 overflow-hidden rounded-t-2xl">
+                        <svg viewBox="0 0 300 120" class="w-full h-full drop-shadow-md" preserveAspectRatio="none">
+                            <polygon points="0,0 300,0 150,115" fill="#e598a4"/>
+                        </svg>
+                    </div>
+
+                    <!-- Zarf Ön Cep (Alt & Yanlar) -->
+                    <div class="absolute inset-0 z-15 pointer-events-none overflow-hidden rounded-2xl">
+                        <svg viewBox="0 0 300 192" class="w-full h-full" preserveAspectRatio="none">
+                            <polygon points="0,0 150,105 0,192" fill="#cf7483"/>
+                            <polygon points="300,0 150,105 300,192" fill="#c96c7b"/>
+                            <polygon points="0,192 150,95 300,192" fill="#dc8694"/>
+                        </svg>
+                    </div>
+
+                    <!-- Ortadaki Kalp Mühür Butonu -->
+                    <button type="button" class="wax-seal absolute left-1/2 top-[54%] z-30 w-14 h-14 rounded-full bg-gradient-to-br from-[#9e2a3b] via-[#b8374a] to-[#7d1d2b] border-2 border-amber-200/80 flex items-center justify-center text-amber-100 shadow-xl">
+                        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Kimden / Kime Etiketi -->
+                <div class="bg-rose-50/80 rounded-2xl p-4 border border-rose-200/60 mb-5 text-left space-y-1.5">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-stone-500 font-medium">Kime:</span>
+                        <span class="font-handwriting text-2xl font-bold text-stone-800">Sevgilim Muhammed</span>
+                    </div>
+                    <div class="border-t border-rose-200/50"></div>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-stone-500 font-medium">Kimden:</span>
+                        <span class="font-handwriting text-2xl font-bold text-rose-700">Karından ❤️</span>
+                    </div>
+                </div>
+
+                <button onclick="openEnvelope()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#9e2a3b] to-[#be3b4e] hover:from-[#872130] hover:to-[#a83042] active:scale-[0.98] text-white font-semibold text-sm shadow-lg shadow-rose-900/20 flex items-center justify-center gap-2 transition">
+                    <span>💌 Mektubu Aç</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             ADIM 2: FOTOĞRAFIMIZ & İLK ANI KARTI
+        ========================================================== -->
+        <section id="step-2" class="step-card">
+            <div class="bg-[#fffaf8]/95 backdrop-blur-md rounded-[32px] p-5 sm:p-6 shadow-[0_20px_50px_rgba(159,68,85,0.16)] border border-rose-200/70 text-center">
+                
+                <!-- Gizli Dosya Seçici -->
+                <input type="file" id="photo-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+
+                <!-- Tıklanabilir Polaroid Fotoğraf Çerçevesi -->
+                <div onclick="document.getElementById('photo-input').click()" class="group bg-white p-3 pb-4 rounded-2xl shadow-lg border border-rose-100 mb-5 cursor-pointer transform -rotate-1 hover:rotate-0 transition duration-300 relative">
+                    <div class="w-full aspect-square max-h-64 rounded-xl overflow-hidden bg-gradient-to-br from-rose-100 via-pink-50 to-amber-50 relative flex items-center justify-center">
+                        
+                        <!-- Yüklenen Gerçek Fotoğraf -->
+                        <img id="couple-photo-preview" src="" alt="Bizim Fotoğrafımız" class="hidden w-full h-full object-cover object-center">
+
+                        <!-- Varsayılan Romantik İllüstrasyon (Fotoğraf Seçilene Kadar) -->
+                        <div id="default-couple-illustration" class="w-full h-full flex flex-col items-center justify-center p-4 text-center">
+                            <svg class="w-36 h-36 mb-1 drop-shadow-sm" viewBox="0 0 200 180" fill="none">
+                                <!-- Arka plan kalp halesi -->
+                                <circle cx="100" cy="90" r="74" fill="#ffe4e8"/>
+                                <path d="M100 42C94 31 78 31 74 43C70 55 100 72 100 72C100 72 130 55 126 43C122 31 106 31 100 42Z" fill="#f43f5e" opacity="0.85"/>
+                                <!-- Sol figür (Muhammed) -->
+                                <circle cx="76" cy="95" r="22" fill="#fde6d8"/>
+                                <path d="M55 88C55 72 97 72 97 88C95 79 57 79 55 88Z" fill="#292524"/>
+                                <path d="M46 155C46 130 106 130 106 155" fill="#ffffff" stroke="#e7e5e4" stroke-width="2"/>
+                                <!-- Sağ figür (Sevgilisi) -->
+                                <circle cx="124" cy="98" r="20" fill="#fde6d8"/>
+                                <path d="M102 98C102 74 146 74 146 98L149 132H99L102 98Z" fill="#b08978"/>
+                                <circle cx="124" cy="99" r="16" fill="#fde6d8"/>
+                                <path d="M96 155C96 132 152 132 152 155" fill="#cbd5e1"/>
+                                <!-- Ortadaki minik ayıcık -->
+                                <circle cx="114" cy="134" r="14" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+                                <circle cx="104" cy="123" r="4.5" fill="#fbcfe8"/>
+                                <circle cx="124" cy="123" r="4.5" fill="#fbcfe8"/>
+                                <circle cx="114" cy="136" r="3.5" fill="#f472b6"/>
+                            </svg>
+                            <span class="text-xs font-semibold text-rose-700 bg-white/90 px-3 py-1 rounded-full shadow-sm border border-rose-200">
+                                📸 Fotoğrafımızı Seç / Değiştir
+                            </span>
+                        </div>
+
+                        <!-- Fotoğraf Yüklendikten Sonra Üstte Küçük Değiştir Rozeti -->
+                        <div id="change-photo-badge" class="hidden absolute bottom-2.5 right-2.5 bg-black/55 backdrop-blur-sm text-white text-[11px] font-medium px-2.5 py-1 rounded-full">
+                            📸 Değiştir
+                        </div>
+                    </div>
+
+                    <div class="mt-3 flex items-center justify-between px-1.5">
+                        <span class="font-handwriting text-2xl text-stone-700 font-semibold">En güzel anımız... 🧸🤍</span>
+                        <span class="text-[11px] font-semibold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full">Biz ❤️</span>
+                    </div>
+                </div>
+
+                <h2 class="font-serif-romantic italic font-bold text-2xl sm:text-3xl text-stone-800 mb-2">
+                    Hayatımdaki En Güzel Şansım
+                </h2>
+                <p class="font-handwriting text-2xl text-stone-700 leading-snug mb-6 px-1">
+                    Seninle tanıştığım günden beri kalbim hep seninle atıyor. Hayatımdaki en değerli, en yakışıklı ve en özel adama delice aşığım... 🤍
+                </p>
+
+                <button onclick="goToStep(3)" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#9e2a3b] to-[#be3b4e] hover:from-[#872130] hover:to-[#a83042] active:scale-[0.98] text-white font-semibold text-sm shadow-lg shadow-rose-900/20 flex items-center justify-center gap-2 transition">
+                    <span>Devam Et</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             ADIM 3: 20. YAŞ DOĞUM GÜNÜ KUTLAMA KARTI
+        ========================================================== -->
+        <section id="step-3" class="step-card">
+            <div class="bg-[#fffaf8]/95 backdrop-blur-md rounded-[32px] p-6 sm:p-7 shadow-[0_20px_50px_rgba(159,68,85,0.16)] border border-rose-200/70 text-center relative overflow-hidden">
+                
+                <!-- Büyük 20 Yaş Rozeti -->
+                <div class="relative inline-flex items-center justify-center w-28 h-28 rounded-full bg-gradient-to-br from-rose-100 via-amber-50 to-rose-200 border-4 border-white shadow-lg mb-4">
+                    <span class="font-serif-romantic font-bold text-6xl bg-gradient-to-b from-[#9e2a3b] to-[#c94a5d] bg-clip-text text-transparent">
+                        20
+                    </span>
+                    <span class="absolute -top-1 -right-1 text-2xl">🎂</span>
+                    <span class="absolute -bottom-1 -left-1 text-xl">✨</span>
+                </div>
+
+                <div class="block mb-2">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold tracking-widest uppercase">
+                        20. YAŞIN KUTLU OLSUN
+                    </span>
+                </div>
+
+                <h2 class="font-serif-romantic italic font-bold text-3xl text-stone-800 mb-3">
+                    İyi ki Doğdun Sevgilim!
+                </h2>
+
+                <div class="bg-rose-50/70 rounded-2xl p-4 sm:p-5 border border-rose-200/60 mb-6">
+                    <p class="font-handwriting text-2xl sm:text-[25px] text-stone-800 leading-snug">
+                        20. yaşın sana tüm hayallerini, bize de birlikte geçireceğimiz en güzel yılları getirsin Muhammed'im. Gülüşünle, sıcaklığınla ve varlığınla dünyamı aydınlatıyorsun. İyi ki varsın, iyi ki benimsin. Nice mutlu yaşlara hayatım! ❤️
+                    </p>
+                </div>
+
+                <button onclick="goToStep(4)" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#9e2a3b] to-[#be3b4e] hover:from-[#872130] hover:to-[#a83042] active:scale-[0.98] text-white font-semibold text-sm shadow-lg shadow-rose-900/20 flex items-center justify-center gap-2 transition">
+                    <span>Hayallerimiz & Sen</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             ADIM 4: İNTERAKTİF LİSTELER (HAYALLERİMİZ & SENDE SEVDİKLERİM)
+        ========================================================== -->
+        <section id="step-4" class="step-card">
+            <div class="bg-[#fffaf8]/95 backdrop-blur-md rounded-[32px] p-5 sm:p-6 shadow-[0_20px_50px_rgba(159,68,85,0.16)] border border-rose-200/70">
+                
+                <div class="text-center mb-4">
+                    <h2 class="font-serif-romantic italic font-bold text-3xl text-stone-800">
+                        İkimize Dair Küçük Notlar
+                    </h2>
+                    <p class="text-xs text-stone-500 mt-0.5">Maddelere dokunarak işaretleyebilirsin ✨</p>
+                </div>
+
+                <!-- Sekme Butonları -->
+                <div class="grid grid-cols-2 gap-2 bg-rose-100/70 p-1.5 rounded-2xl mb-4">
+                    <button id="tab-btn-dreams" onclick="switchListTab('dreams')" class="py-2 px-3 rounded-xl text-xs font-bold bg-white text-rose-800 shadow-sm transition">
+                        ✈️ Yapacaklarımız
+                    </button>
+                    <button id="tab-btn-love" onclick="switchListTab('love')" class="py-2 px-3 rounded-xl text-xs font-bold text-rose-700/80 hover:text-rose-900 transition">
+                        🤍 Sende Sevdiklerim
+                    </button>
+                </div>
+
+                <!-- LİSTE 1: Birlikte Yapmak İstediklerimiz -->
+                <div id="list-dreams" class="space-y-2.5 mb-5">
+                    <div onclick="toggleCheckItem(this)" class="check-item flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-rose-100 shadow-sm cursor-pointer active:scale-[0.99] transition">
+                        <div class="check-box w-6 h-6 rounded-full border-2 border-rose-400 flex items-center justify-center text-white text-xs font-bold shrink-0 transition"></div>
+                        <span class="font-handwriting text-2xl text-stone-800 leading-none">Birlikte uzun yolculuklara çıkıp seyahat etmek ✈️</span>
+                    </div>
+
+                    <div onclick="toggleCheckItem(this)" class="check-item flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-rose-100 shadow-sm cursor-pointer active:scale-[0.99] transition">
+                        <div class="check-box w-6 h-6 rounded-full border-2 border-rose-400 flex items-center justify-center text-white text-xs font-bold shrink-0 transition"></div>
+                        <span class="font-handwriting text-2xl text-stone-800 leading-none">El ele yeni yerler ve yeni sokaklar keşfetmek 🗺️</span>
+                    </div>
+
+                    <div onclick="toggleCheckItem(this)" class="check-item flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-rose-100 shadow-sm cursor-pointer active:scale-[0.99] transition">
+                        <div class="check-box w-6 h-6 rounded-full border-2 border-rose-400 flex items-center justify-center text-white text-xs font-bold shrink-0 transition"></div>
+                        <span class="font-handwriting text-2xl text-stone-800 leading-none">Sahilde yan yana oturup gün batımını izlemek 🌅</span>
+                    </div>
+
+                    <div onclick="toggleCheckItem(this)" class="check-item flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-rose-100 shadow-sm cursor-pointer active:scale-[0.99] transition">
+                        <div class="check-box w-6 h-6 rounded-full border-2 border-rose-400 flex items-center justify-center text-white text-xs font-bold shrink-0 transition"></div>
+                        <span class="font-handwriting text-2xl text-stone-800 leading-none">Daha nice yaşlarını hep beraber kutlamak 🎂❤️</span>
+                    </div>
+                </div>
+
+                <!-- LİSTE 2: Sende Sevdiğim Küçük Şeyler -->
+                <div id="list-love" class="hidden space-y-2.5 mb-5">
+                    <div class="p-3.5 rounded-2xl bg-white border border-rose-100 shadow-sm flex items-center gap-3">
+                        <span class="text-xl">😊</span>
+                        <span class="font-handwriting text-2xl text-stone-800 leading-none">İçimi ısıtan o güzel gülüşün</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-white border border-rose-100 shadow-sm flex items-center gap-3">
+                        <span class="text-xl">✨</span>
+                        <span class="font-handwriting text-2xl text-stone-800 leading-none">Bana sevgiyle bakan o derin bakışın</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-white border border-rose-100 shadow-sm flex items-center gap-3">
+                        <span class="text-xl">🤍</span>
+                        <span class="font-handwriting text-2xl text-stone-800 leading-none">Her koşulda güven veren varlığın ve yanımda olman</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-white border border-rose-100 shadow-sm flex items-center gap-3">
+                        <span class="text-xl">🌸</span>
+                        <span class="font-handwriting text-2xl text-stone-800 leading-none">En zor anımda bile beni her an güldürmen</span>
+                    </div>
+                </div>
+
+                <button onclick="goToStep(5)" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#9e2a3b] to-[#be3b4e] hover:from-[#872130] hover:to-[#a83042] active:scale-[0.98] text-white font-semibold text-sm shadow-lg shadow-rose-900/20 flex items-center justify-center gap-2 transition">
+                    <span>🎵 Bizim Şarkımız</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             ADIM 5: BİZİM ŞARKIMIZ - VİNİL PLAK OYNATICI
+        ========================================================== -->
+        <section id="step-5" class="step-card">
+            <div class="bg-[#fffaf8]/95 backdrop-blur-md rounded-[32px] p-6 sm:p-7 shadow-[0_20px_50px_rgba(159,68,85,0.16)] border border-rose-200/70 text-center">
+                
+                <span class="inline-block px-3.5 py-1 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold tracking-widest uppercase mb-1.5">
+                    ÖZEL PARÇAMIZ
+                </span>
+
+                <h2 class="font-serif-romantic italic font-bold text-3xl text-stone-800 mb-5">
+                    Bizim Şarkımız
+                </h2>
+
+                <!-- Pikap & Dönen Vinil Plak Alanı -->
+                <div class="relative w-52 h-48 mx-auto mb-5 flex items-center justify-center">
+                    
+                    <!-- Dönen Plak -->
+                    <div id="vinyl-disc" class="w-44 h-44 rounded-full bg-gradient-to-tr from-stone-950 via-stone-800 to-stone-900 shadow-2xl flex items-center justify-center relative vinyl-paused border-[5px] border-stone-800">
+                        <!-- Plak Yivleri -->
+                        <div class="absolute inset-2.5 rounded-full border border-white/10"></div>
+                        <div class="absolute inset-5 rounded-full border border-white/10"></div>
+                        <div class="absolute inset-8 rounded-full border border-white/10"></div>
+                        <div class="absolute inset-11 rounded-full border border-white/10"></div>
+
+                        <!-- Ortadaki Fotoğraf / Kalp Etiketi -->
+                        <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-amber-200/80 bg-gradient-to-br from-rose-600 to-rose-800 relative flex items-center justify-center shadow-inner">
+                            <img id="vinyl-photo-preview" src="" alt="Plak Kapağı" class="hidden w-full h-full object-cover">
+                            <span id="vinyl-default-icon" class="text-2xl">❤️</span>
+                            <!-- Plak Merkez Mili -->
+                            <div class="absolute w-3.5 h-3.5 rounded-full bg-[#fffaf8] border border-stone-400 shadow"></div>
+                        </div>
+                    </div>
+
+                    <!-- Hareketli Pikap İğne Kolu -->
+                    <svg id="tonearm" class="tonearm w-20 h-32 absolute -right-1 top-1 pointer-events-none drop-shadow-md" viewBox="0 0 80 130" fill="none">
+                        <circle cx="62" cy="20" r="11" fill="#d6b48c" stroke="#9a7b56" stroke-width="2"/>
+                        <circle cx="62" cy="20" r="4" fill="#57534e"/>
+                        <path d="M62 20 L36 92 L24 106" stroke="#e7e5e4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="16" y="101" width="12" height="16" rx="2" transform="rotate(35 16 101)" fill="#9e2a3b"/>
+                    </svg>
+                </div>
+
+                <!-- Şarkı Bilgisi -->
+                <h3 class="font-serif-romantic italic font-bold text-2xl sm:text-3xl text-stone-900">
+                    Ana La Habibi
+                </h3>
+                <p class="text-xs font-semibold text-rose-700 tracking-wide mb-4">
+                    Fayrouz
+                </p>
+
+                <!-- İlerleme Çubuğu -->
+                <div class="flex items-center gap-3 px-2 mb-5">
+                    <span id="time-current" class="text-[11px] font-semibold text-stone-500 w-8 text-right">0:00</span>
+                    <div class="flex-1 h-1.5 bg-rose-100 rounded-full overflow-hidden">
+                        <div id="music-progress" class="h-full bg-[#9e2a3b] w-0 rounded-full transition-all duration-300"></div>
+                    </div>
+                    <span id="time-total" class="text-[11px] font-semibold text-stone-500 w-8 text-left">0:38</span>
+                </div>
+
+                <!-- Oynat / Duraklat Kontrolü -->
+                <div class="flex items-center justify-center gap-5 mb-4">
+                    <button onclick="prevStep()" class="w-11 h-11 rounded-full bg-rose-100/80 hover:bg-rose-200 text-rose-800 flex items-center justify-center transition" title="Önceki Kart">
+                        ←
+                    </button>
+
+                    <button id="play-pause-btn" onclick="toggleAudio()" class="w-16 h-16 rounded-full bg-gradient-to-br from-[#9e2a3b] to-[#be3b4e] hover:from-[#872130] hover:to-[#a83042] active:scale-95 text-white flex items-center justify-center shadow-xl shadow-rose-900/25 transition" aria-label="Oynat veya Duraklat">
+                        <svg id="icon-play" class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg id="icon-pause" class="w-7 h-7 hidden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                    </button>
+
+                    <button onclick="spawnHearts(12)" class="w-11 h-11 rounded-full bg-rose-100/80 hover:bg-rose-200 text-rose-600 flex items-center justify-center text-lg transition" title="Kalp Gönder">
+                        💖
+                    </button>
+                </div>
+
+                <!-- İsteğe Bağlı Kendi MP3 Dosyasını Seçme -->
+                <div class="mb-5">
+                    <label class="inline-flex items-center gap-1.5 text-[11px] font-medium text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 px-3.5 py-1.5 rounded-full border border-rose-200/80 cursor-pointer transition">
+                        <span>🎧 Kendi MP3 Dosyanı Seç (İsteğe Bağlı)</span>
+                        <input type="file" accept="audio/*" class="hidden" onchange="loadUserMp3(event)">
+                    </label>
+                    <audio id="user-audio-element" class="hidden"></audio>
+                </div>
+
+                <!-- Kapanış İmzası -->
+                <div class="pt-4 border-t border-rose-200/60">
+                    <p class="font-handwriting text-2xl sm:text-3xl font-bold text-rose-800">
+                        Seni Çok Seviyorum Muhammed ❤️
+                    </p>
+                    <p class="text-xs text-stone-500 mt-0.5">— Karından</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 5;
+
+        // Başlangıçta kaydedilmiş fotoğraf varsa yükle
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const savedPhoto = localStorage.getItem('muhammed_bday_photo');
+                if (savedPhoto) {
+                    applyPhotoToUI(savedPhoto);
+                }
+            } catch (e) {
+                // localStorage erişim kısıtlıysa sessizce devam et
+            }
+            updateStepIndicators();
+        });
+
+        // Zarf Açma Animasyonu ve 2. Adıma Geçiş
+        function openEnvelope() {
+            const box = document.getElementById('envelope-box');
+            if (box.classList.contains('envelope-open')) {
+                goToStep(2);
+                return;
+            }
+            box.classList.add('envelope-open');
+            spawnHearts(10);
+            setTimeout(() => {
+                goToStep(2);
+            }, 850);
+        }
+
+        // Adımlar Arası Geçiş
+        function goToStep(step) {
+            if (step < 1 || step > totalSteps) return;
+            currentStep = step;
+
+            document.querySelectorAll('.step-card').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(`step-${step}`);
+            if (target) target.classList.add('active');
+
+            const topNav = document.getElementById('top-nav');
+            if (step === 1) {
+                topNav.classList.add('opacity-0', 'pointer-events-none');
+            } else {
+                topNav.classList.remove('opacity-0', 'pointer-events-none');
+            }
+
+            updateStepIndicators();
+
+            // 3. Adımda (20. Yaş Kartı) kutlama konfeti/kalp yağmuru
+            if (step === 3) {
+                burstCelebration();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                goToStep(currentStep - 1);
+            }
+        }
+
+        function updateStepIndicators() {
+            document.querySelectorAll('.step-dot').forEach(dot => {
+                const dotStep = Number(dot.getAttribute('data-dot'));
+                if (dotStep === currentStep) {
+                    dot.classList.remove('w-2', 'bg-rose-300');
+                    dot.classList.add('w-5', 'bg-[#9e2a3b]');
+                } else {
+                    dot.classList.remove('w-5', 'bg-[#9e2a3b]');
+                    dot.classList.add('w-2', 'bg-rose-300');
+                }
+            });
+        }
+
+        // Fotoğraf Yükleme ve Hem Polaroid Hem Plak Ortasına Uygulama
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                applyPhotoToUI(dataUrl);
+                spawnHearts(8);
+                try {
+                    localStorage.setItem('muhammed_bday_photo', dataUrl);
+                } catch (err) {
+                    // Büyük görsellerde localStorage limiti aşılırsa sorunsuz devam et
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyPhotoToUI(src) {
+            const polaroidImg = document.getElementById('couple-photo-preview');
+            const defaultIllus = document.getElementById('default-couple-illustration');
+            const changeBadge = document.getElementById('change-photo-badge');
+
+            polaroidImg.src = src;
+            polaroidImg.classList.remove('hidden');
+            defaultIllus.classList.add('hidden');
+            changeBadge.classList.remove('hidden');
+
+            const vinylImg = document.getElementById('vinyl-photo-preview');
+            const vinylIcon = document.getElementById('vinyl-default-icon');
+            vinylImg.src = src;
+            vinylImg.classList.remove('hidden');
+            vinylIcon.classList.add('hidden');
+        }
+
+        // 4. Adım Sekme Değiştirme ve İşaretleme
+        function switchListTab(tab) {
+            const dreamsList = document.getElementById('list-dreams');
+            const loveList = document.getElementById('list-love');
+            const btnDreams = document.getElementById('tab-btn-dreams');
+            const btnLove = document.getElementById('tab-btn-love');
+
+            if (tab === 'dreams') {
+                dreamsList.classList.remove('hidden');
+                loveList.classList.add('hidden');
+                btnDreams.classList.add('bg-white', 'text-rose-800', 'shadow-sm');
+                btnDreams.classList.remove('text-rose-700/80');
+                btnLove.classList.remove('bg-white', 'text-rose-800', 'shadow-sm');
+                btnLove.classList.add('text-rose-700/80');
+            } else {
+                loveList.classList.remove('hidden');
+                dreamsList.classList.add('hidden');
+                btnLove.classList.add('bg-white', 'text-rose-800', 'shadow-sm');
+                btnLove.classList.remove('text-rose-700/80');
+                btnDreams.classList.remove('bg-white', 'text-rose-800', 'shadow-sm');
+                btnDreams.classList.add('text-rose-700/80');
+            }
+        }
+
+        function toggleCheckItem(el) {
+            const box = el.querySelector('.check-box');
+            const isChecked = el.classList.toggle('checked');
+            if (isChecked) {
+                box.classList.add('bg-[#9e2a3b]', 'border-[#9e2a3b]');
+                box.textContent = '✓';
+                el.classList.add('bg-rose-50/70');
+                spawnHearts(3);
+            } else {
+                box.classList.remove('bg-[#9e2a3b]', 'border-[#9e2a3b]');
+                box.textContent = '';
+                el.classList.remove('bg-rose-50/70');
+            }
+        }
+
+        // Uçuşan Kalpler ve Konfeti Efekti
+        function spawnHearts(count = 6) {
+            const emojis = ['❤️', '💖', '🤍', '✨', '🌸'];
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'floating-particle';
+                particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                particle.style.left = (10 + Math.random() * 80) + 'vw';
+                particle.style.bottom = '-20px';
+                particle.style.fontSize = (16 + Math.random() * 14) + 'px';
+                particle.style.animationDuration = (2.4 + Math.random() * 1.8) + 's';
+                particle.style.animationDelay = (i * 0.08) + 's';
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 4500);
+            }
+        }
+
+        function burstCelebration() {
+            const items = ['🎉', '🎂', '✨', '❤️', '🎈', '💖'];
+            for (let i = 0; i < 18; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'floating-particle';
+                particle.textContent = items[Math.floor(Math.random() * items.length)];
+                particle.style.left = (5 + Math.random() * 90) + 'vw';
+                particle.style.bottom = '-10px';
+                particle.style.fontSize = (18 + Math.random() * 14) + 'px';
+                particle.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+                particle.style.animationDelay = (Math.random() * 0.5) + 's';
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 4800);
+            }
+        }
+
+        // =========================================================
+        // 5. ADIM: WEB AUDIO API (ANA LA HABIBI ESİNTİLİ MÜZİK KUTUSU) + MP3
+        // =========================================================
+        let audioCtx = null;
+        let isPlaying = false;
+        let noteTimeout = null;
+        let progressInterval = null;
+        let currentSec = 0;
+        let totalSec = 38;
+        let customAudioLoaded = false;
+
+        // Ana La Habibi melodisinden esinlenen romantik müzik kutusu notaları
+        const anaLaHabibiNotes = [
+            { f: 329.63, d: 0.48 }, // E4
+            { f: 392.00, d: 0.48 }, // G4
+            { f: 440.00, d: 0.72 }, // A4
+            { f: 493.88, d: 0.48 }, // B4
+            { f: 523.25, d: 0.90 }, // C5
+            { f: 493.88, d: 0.48 }, // B4
+            { f: 440.00, d: 0.48 }, // A4
+            { f: 392.00, d: 0.90 }, // G4
+            { f: 440.00, d: 0.48 }, // A4
+            { f: 392.00, d: 0.48 }, // G4
+            { f: 349.23, d: 0.68 }, // F4
+            { f: 329.63, d: 0.95 }, // E4
+            { f: 293.66, d: 0.52 }, // D4
+            { f: 329.63, d: 1.15 }  // E4
+        ];
+        let melodyStep = 0;
+
+        function playSynthNote(freq, duration) {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const overtone = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            overtone.type = 'triangle';
+            overtone.frequency.setValueAtTime(freq * 2, now);
+
+            const overtoneGain = audioCtx.createGain();
+            overtoneGain.gain.setValueAtTime(0.03, now);
+            overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.16, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.35);
+
+            osc.connect(gain);
+            overtone.connect(overtoneGain);
+            overtoneGain.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            overtone.start(now);
+            osc.stop(now + duration + 0.4);
+            overtone.stop(now + duration + 0.4);
+        }
+
+        function runMelodyLoop() {
+            if (!isPlaying || customAudioLoaded) return;
+            const note = anaLaHabibiNotes[melodyStep];
+            playSynthNote(note.f, note.d);
+            melodyStep = (melodyStep + 1) % anaLaHabibiNotes.length;
+            noteTimeout = setTimeout(runMelodyLoop, note.d * 1000);
+        }
+
+        function loadUserMp3(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const audioEl = document.getElementById('user-audio-element');
+            audioEl.src = URL.createObjectURL(file);
+            customAudioLoaded = true;
+
+            if (isPlaying) {
+                toggleAudio();
+            }
+
+            audioEl.onloadedmetadata = () => {
+                totalSec = Math.floor(audioEl.duration) || 38;
+                document.getElementById('time-total').textContent = formatTime(totalSec);
+                currentSec = 0;
+                document.getElementById('time-current').textContent = '0:00';
+                document.getElementById('music-progress').style.width = '0%';
+                toggleAudio();
+            };
+        }
+
+        function toggleAudio() {
+            const vinyl = document.getElementById('vinyl-disc');
+            const tonearm = document.getElementById('tonearm');
+            const iconPlay = document.getElementById('icon-play');
+            const iconPause = document.getElementById('icon-pause');
+            const audioEl = document.getElementById('user-audio-element');
+
+            if (!isPlaying) {
+                isPlaying = true;
+                vinyl.classList.remove('vinyl-paused');
+                vinyl.classList.add('vinyl-spinning');
+                tonearm.classList.add('tonearm-playing');
+                iconPlay.classList.add('hidden');
+                iconPause.classList.remove('hidden');
+
+                if (customAudioLoaded && audioEl.src) {
+                    audioEl.play();
+                } else {
+                    runMelodyLoop();
+                }
+
+                progressInterval = setInterval(() => {
+                    if (customAudioLoaded && audioEl.src) {
+                        currentSec = Math.floor(audioEl.currentTime);
+                    } else {
+                        currentSec++;
+                        if (currentSec > totalSec) currentSec = 0;
+                    }
+                    document.getElementById('time-current').textContent = formatTime(currentSec);
+                    const pct = Math.min(100, (currentSec / totalSec) * 100);
+                    document.getElementById('music-progress').style.width = pct + '%';
+                }, 500);
+            } else {
+                isPlaying = false;
+                vinyl.classList.remove('vinyl-spinning');
+                vinyl.classList.add('vinyl-paused');
+                tonearm.classList.remove('tonearm-playing');
+                iconPause.classList.add('hidden');
+                iconPlay.classList.remove('hidden');
+
+                if (customAudioLoaded && audioEl.src) {
+                    audioEl.pause();
+                }
+                clearTimeout(noteTimeout);
+                clearInterval(progressInterval);
+            }
+        }
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return m + ':' + (s < 10 ? '0' + s : s);
+        }
+    </script>
+</body>
+</html>
